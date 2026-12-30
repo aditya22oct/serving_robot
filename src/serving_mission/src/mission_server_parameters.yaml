@@ -1,0 +1,20 @@
+mission_server:
+  items:
+    type: string_array
+    description: "Names that can be ordered"
+    read_only: true
+    validation:
+      not_empty<>: []
+  locations:
+    type: string_array
+    description: "Names of the places where an order can be delivered"
+    read_only: true
+    validation:
+      not_empty<>: []
+  tick_period_ms:
+    type: int
+    default_value: 50
+    description: "Time between two mission steps, which is also the longest delay before a cancel is noticed"
+    read_only: true
+    validation:
+      bounds<>: [1, 1000]

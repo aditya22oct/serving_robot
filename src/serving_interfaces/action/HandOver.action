@@ -1,0 +1,6 @@
+# Hold the object out and release it to a person.
+
+string object_name
+---
+serving_interfaces/Outcome outcome
+---

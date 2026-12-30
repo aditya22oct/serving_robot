@@ -1,0 +1,7 @@
+# Move the base precisely to a nearby pose.
+
+geometry_msgs/PoseStamped target_pose
+---
+serving_interfaces/Outcome outcome
+---
+float32 distance_remaining   # m

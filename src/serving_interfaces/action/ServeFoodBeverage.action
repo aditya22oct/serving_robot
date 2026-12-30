@@ -1,0 +1,9 @@
+# Fetch an item and serve it at a location.
+# The goal is rejected if either name is not in the mission configuration.
+
+string order_name
+string delivery_location
+---
+serving_interfaces/Outcome outcome
+---
+string status            # Current step of the mission

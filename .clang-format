@@ -1,0 +1,13 @@
+BasedOnStyle: Google
+ColumnLimit: 100
+BreakBeforeBraces: Allman
+AccessModifierOffset: -2
+AlignAfterOpenBracket: AlwaysBreak
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: All
+ConstructorInitializerIndentWidth: 0
+ContinuationIndentWidth: 2
+DerivePointerAlignment: false
+IncludeBlocks: Preserve
+PackConstructorInitializers: Never
+PointerAlignment: Middle

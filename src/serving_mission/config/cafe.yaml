@@ -1,0 +1,4 @@
+mission_server:
+  ros__parameters:
+    items: [food, beverage]
+    locations: [table_1, table_2]

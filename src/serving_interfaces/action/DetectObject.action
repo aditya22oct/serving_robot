@@ -1,0 +1,7 @@
+# Look for the object that carries a marker.
+
+int32 marker_id
+---
+serving_interfaces/Outcome outcome
+geometry_msgs/PoseStamped object_pose   # Valid only on success
+---

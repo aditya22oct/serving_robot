@@ -81,9 +81,9 @@ named_poses: {stow: stow, observe: observe, carry: carry}
 
 Topics: actions, executors, callback groups, cancellation, behavior trees, gtest, CI.
 
-- [ ] `serving_interfaces` with typed error codes
-- [ ] Mock skill servers that can succeed, fail or hang
-- [ ] Exercise: mission action server that accepts or rejects a goal, runs without blocking the executor and handles cancel
+- [x] `serving_interfaces` with typed error codes
+- [x] Mock skill servers that can succeed, fail or hang
+- [ ] [Exercise 1](exercises/01_mission_server.md): mission action server that accepts or rejects a goal, runs without blocking the executor and handles cancel
 - [ ] Exercise: behavior tree nodes that call the skills
 - [ ] CI that builds and tests every pull request
 - [ ] Debugging lab: a cancel that never arrives
