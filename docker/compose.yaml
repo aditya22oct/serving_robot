@@ -1,0 +1,31 @@
+# Start this through dev.sh, which sets the HOST_* and *_GID variables.
+name: serving_robot
+
+services:
+  dev:
+    image: ghcr.io/aditya22oct/serving_robot:dev
+    build:
+      context: .
+    # Same user ID as the host, so files created in /ws belong to you.
+    user: "${HOST_UID:?run docker/dev.sh}:${HOST_GID:?run docker/dev.sh}"
+    group_add:
+      - "${RENDER_GID:?run docker/dev.sh}"
+      - "${VIDEO_GID:?run docker/dev.sh}"
+    init: true
+    command: sleep infinity
+    working_dir: /ws
+    environment:
+      DISPLAY: ${DISPLAY:-}
+      QT_X11_NO_MITSHM: "1"
+    volumes:
+      - ..:/ws
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    devices:
+      - /dev/dri:/dev/dri
+    # DDS uses shared memory; the 64 MB default is too small for images.
+    shm_size: 1gb
+    # Lets gdb attach to running nodes and crashed nodes leave a core dump.
+    cap_add:
+      - SYS_PTRACE
+    ulimits:
+      core: -1

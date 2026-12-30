@@ -1,0 +1,22 @@
+# colcon
+/build/
+/install/
+/log/
+
+# Python
+__pycache__/
+*.pyc
+
+# Debugging output
+/core
+/core.*
+*.mcap
+*.db3
+
+# Editors and local settings
+.vscode/
+.idea/
+.cursor/
+.cache/
+compile_commands.json
+.env
