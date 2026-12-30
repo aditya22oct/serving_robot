@@ -9,7 +9,7 @@ Where the work stands and what happened in each session. The [roadmap](roadmap.m
 - **Branch:** `main`
 - **Tests:** none yet
 - **Next step:** scaffold `serving_interfaces`, `serving_mission` and the mock skill servers with failing tests. Then start the first exercise, the mission action server.
-- **Open questions or problems:** none
+- **Open questions or problems:** the Windows setup in the README has not been tried on a Windows machine yet
 
 ## Concepts
 

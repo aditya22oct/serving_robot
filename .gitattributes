@@ -1,0 +1,2 @@
+# Keep Linux line endings everywhere; scripts break in the container otherwise.
+* text=auto eol=lf

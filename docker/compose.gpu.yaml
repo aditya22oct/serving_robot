@@ -1,0 +1,8 @@
+# Hardware graphics on Linux. Without this file, rendering runs on the CPU.
+services:
+  dev:
+    group_add:
+      - "${RENDER_GID:?run docker/dev.sh}"
+      - "${VIDEO_GID:?run docker/dev.sh}"
+    devices:
+      - /dev/dri:/dev/dri

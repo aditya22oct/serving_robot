@@ -27,7 +27,7 @@ This is a ROS 2 redesign of an earlier ROS 1 university project with a TIAGo rob
 | Long-running skills | Actions, never services | Feedback, cancel and a clear result |
 | Mission logic | BehaviorTree.CPP v4 | Retries, timeouts and recovery |
 | Containers | `sim` and `robot`, not one per node | Shared memory between nodes, simpler operation |
-| Development setup | One Docker image for all milestones | Same environment on every machine |
+| Development setup | One Docker image for all milestones, on Linux or on Windows with WSL 2 | Same environment on every machine |
 
 ## Architecture
 
@@ -96,6 +96,7 @@ Topics: URDF, TF, `ros2_control`, launch files, validated parameters.
 
 - [ ] Differential-drive base, 6-joint arm, gripper, lidar and camera, built from basic shapes
 - [ ] Gazebo cafe world, with camera simulation speed checked early
+- [ ] GPU graphics in the container on Windows, if CPU rendering is too slow
 - [ ] Profile loading and validation, checked against `turtlebot3_manipulation` as well
 - [ ] Debugging lab: a controller that does not activate, and a broken TF tree
 

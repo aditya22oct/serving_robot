@@ -6,10 +6,17 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 
 HOST_UID="$(id -u)"
 HOST_GID="$(id -g)"
-RENDER_GID="$(stat -c %g /dev/dri/renderD128 2>/dev/null || echo "$HOST_GID")"
-VIDEO_GID="$(getent group video | cut -d: -f3 || true)"
-VIDEO_GID="${VIDEO_GID:-$HOST_GID}"
-export HOST_UID HOST_GID RENDER_GID VIDEO_GID
+COMPOSE_FILE=compose.yaml
+export HOST_UID HOST_GID COMPOSE_FILE
+
+# WSL can expose /dev/dri without a usable Linux GPU behind it, so skip it there.
+if [[ -e /dev/dri/renderD128 ]] && ! grep -qi microsoft /proc/version; then
+  RENDER_GID="$(stat -c %g /dev/dri/renderD128)"
+  VIDEO_GID="$(getent group video | cut -d: -f3 || true)"
+  VIDEO_GID="${VIDEO_GID:-$HOST_GID}"
+  COMPOSE_FILE=compose.yaml:compose.gpu.yaml
+  export RENDER_GID VIDEO_GID
+fi
 
 case "${1:-}" in
   pull)
